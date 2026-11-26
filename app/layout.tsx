@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
+import { withBase } from "@/lib/base-path";
 
 export const metadata: Metadata = {
   title: "Aletheia Reader - Lector Bíblico de Alto Confort y Tinta Electrónica",
   description: "Componente de lectura bíblica modular, responsivo y de alto rendimiento con emulación de tinta electrónica, accesibilidad WCAG 2.2 AA (objetivo AAA) y mitigación de fatiga visual.",
-  manifest: "/manifest.webmanifest",
+  manifest: withBase("/manifest.webmanifest"),
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -32,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="es" className="h-full">
       <head>
-        <link rel="apple-touch-icon" href="/icon-192.png" sizes="192x192" />
+        <link rel="apple-touch-icon" href={withBase("/icon-192.png")} sizes="192x192" />
       </head>
       <body className="h-full min-h-screen antialiased">
         <ServiceWorkerRegister />

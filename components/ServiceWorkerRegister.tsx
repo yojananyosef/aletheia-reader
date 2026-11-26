@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { withBase } from '@/lib/base-path';
 
 export function ServiceWorkerRegister() {
   const [updateAvailable, setUpdateAvailable] = useState(false);
@@ -23,7 +24,7 @@ export function ServiceWorkerRegister() {
     };
 
     navigator.serviceWorker
-      .register('/sw.js')
+      .register(withBase('/sw.js'))
       .then((reg) => {
         // A new SW is already waiting (e.g. installed while page was open)
         if (reg.waiting && navigator.serviceWorker.controller) {

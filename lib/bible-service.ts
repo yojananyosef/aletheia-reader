@@ -8,6 +8,7 @@ import {
   DEFAULT_TRANSLATION_ID,
   AVAILABLE_TRANSLATIONS,
 } from '@/types/bible';
+import { withBase } from '@/lib/base-path';
 
 export interface RawVerse {
   number: string | number;
@@ -256,10 +257,10 @@ export async function getBibleCatalog(versionId?: string | null, opts?: LoadOpti
   // Try new versioned path first: /data/bibles/{versionId}/bible.json
   // Fallback to legacy /json/bible.json for ONBV during transition
   const candidates = [
-    `/data/bibles/${vid}/bible.json`,
-    vid === 'ONBV' ? '/json/bible.json' : null,
+    withBase(`/data/bibles/${vid}/bible.json`),
+    vid === 'ONBV' ? withBase('/json/bible.json') : null,
     // also try gateway manifest fallback
-    `/data/bibles/manifest.json`,
+    withBase(`/data/bibles/manifest.json`),
   ].filter(Boolean) as string[];
 
   for (const url of candidates) {
@@ -315,9 +316,9 @@ export async function getBookData(
 
   // Try versioned path first
   const candidates = [
-    `/data/bibles/${vid}/${normalizedId}.json`,
+    withBase(`/data/bibles/${vid}/${normalizedId}.json`),
     // legacy fallback for ONBV
-    vid === 'ONBV' ? `/json/${normalizedId}.json` : null,
+    vid === 'ONBV' ? withBase(`/json/${normalizedId}.json`) : null,
   ].filter(Boolean) as string[];
 
   for (const url of candidates) {

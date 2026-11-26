@@ -9,6 +9,7 @@
  */
 
 import type { PiperEngineLike, PiperGenerateResult } from 'piper-tts-web';
+import { withBase } from '@/lib/base-path';
 
 let piperEngine: PiperEngineLike | null = null;
 let loadingPromise: Promise<PiperEngineLike> | null = null;
@@ -55,14 +56,14 @@ async function getPiperEngine(): Promise<PiperEngineLike> {
     if (WorkerEngine && OnnxWorkerRuntime && PhonemizeWorkerRuntime) {
       try {
         engine = new WorkerEngine({
-          onnxRuntime: new OnnxWorkerRuntime({ basePath: '/onnx/', numThreads: 1 }),
-          phonemizeRuntime: new PhonemizeWorkerRuntime({ basePath: '/piper/' }),
+          onnxRuntime: new OnnxWorkerRuntime({ basePath: withBase('/onnx/'), numThreads: 1 }),
+          phonemizeRuntime: new PhonemizeWorkerRuntime({ basePath: withBase('/piper/') }),
         });
       } catch (e) {
         console.warn('Piper worker engine falló, fallback a main thread', e);
         const OnnxRuntime = mod.OnnxWebRuntime;
         engine = new mod.PiperWebEngine(
-          OnnxRuntime ? { onnxRuntime: new OnnxRuntime({ basePath: '/onnx/', numThreads: 1 }) } : undefined
+          OnnxRuntime ? { onnxRuntime: new OnnxRuntime({ basePath: withBase('/onnx/'), numThreads: 1 }) } : undefined
         );
       }
     } else {
