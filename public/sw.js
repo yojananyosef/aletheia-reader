@@ -1,13 +1,18 @@
-const CACHE_NAME = 'aletheia-v2';
+const CACHE_NAME = 'aletheia-reader-v1';
 // Cachés legacy de la marca anterior (sin E) — se eliminan en activate.
 const LEGACY_CACHE_PREFIX = 'alethia-';
+
+// El worker vive en /<repo>/sw.js. El scope da la base real, así que las rutas
+// funcionan tanto en GitHub Pages (/aletheia-reader/) como en un dominio raíz.
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '');
+const ROOT = `${BASE}/`;
 const STATIC_ASSETS = [
-  '/',
-  '/manifest.webmanifest',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/fonts/OpenDyslexic-Regular.ttf',
-  '/fonts/OpenDyslexic-Bold.ttf',
+  ROOT,
+  `${BASE}/manifest.webmanifest`,
+  `${BASE}/icon-192.png`,
+  `${BASE}/icon-512.png`,
+  `${BASE}/fonts/OpenDyslexic-Regular.ttf`,
+  `${BASE}/fonts/OpenDyslexic-Bold.ttf`,
 ];
 
 self.addEventListener('install', (event) => {
@@ -34,7 +39,12 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => k !== CACHE_NAME && (k.startsWith(LEGACY_CACHE_PREFIX) || k.startsWith('aletheia-')))
+          .filter(
+            (k) =>
+              k !== CACHE_NAME &&
+              (k.startsWith(LEGACY_CACHE_PREFIX) ||
+                k.startsWith('aletheia-reader-'))
+          )
           .map((k) => caches.delete(k))
       )
     )
@@ -48,7 +58,7 @@ self.addEventListener('fetch', (event) => {
   // Network-first for navigation requests
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).catch(() => caches.match('/'))
+      fetch(request).catch(() => caches.match(ROOT))
     );
     return;
   }
