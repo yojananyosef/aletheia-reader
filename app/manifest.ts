@@ -1,6 +1,9 @@
 import { MetadataRoute } from 'next';
 import { withBase } from '@/lib/base-path';
 
+export const dynamic = 'force-static';
+
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Aletheia Reader - Lector Bíblico de Alto Confort',
